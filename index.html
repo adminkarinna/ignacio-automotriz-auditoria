@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auditoría Digital — Ignacio Automotriz | Plan 90 Días</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--green:#00C853;--green2:#16A34A;--lime:#A3E635;--dark:#0B0F0D;--graph:#1A1A1A;--muted:#6B7280;--bg:#F5F5F5;--card:#fff;--line:#E5E7EB;--black:#0A0A0A}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--graph);line-height:1.6}
+a{color:var(--green2);text-decoration:none}
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}
+.logo span.ic{background:var(--dark);color:#fff;padding:8px 11px;border-radius:10px;font-size:18px}
+.logo span.ic b{color:var(--green)}
+.logo small{display:block;font-size:10px;letter-spacing:.18em;color:var(--muted);font-weight:600}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{font-size:13px;font-weight:600;padding:8px 12px;border-radius:999px;color:#111;background:#F3F4F6}
+.nav a.active,.nav a:hover{background:var(--dark);color:#fff}
+.cta{background:var(--green);color:#fff!important;padding:9px 16px!important}
+.wrap{max-width:1180px;margin:auto;padding:22px 20px 80px}
+.hero{background:var(--dark);color:#fff;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1.15fr .85fr}
+.hero-left{padding:36px 34px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.eyebrow i{width:8px;height:8px;background:var(--green);border-radius:50%;display:inline-block}
+.hero h1{font-size:44px;line-height:.95;letter-spacing:-.03em;margin:18px 0 12px}
+.hero h1 em{color:var(--green);font-style:normal}
+.hero p{color:#D1D5DB;max-width:560px;font-size:15.5px}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.pill{background:#fff;color:#111;padding:9px 13px;border-radius:999px;font-size:13px;font-weight:600}
+.pill.green{background:var(--green);color:#fff}
+.hero-right{background:linear-gradient(160deg,#111 0%,#1a2e22 55%,#00C853 130%);padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.score-big{font-size:68px;font-weight:800;line-height:1;letter-spacing:-.04em}
+.score-big small{font-size:22px;color:#D1D5DB}
+.bar{height:10px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden;margin:14px 0 8px}
+.bar i{display:block;height:100%;width:57%;background:var(--green);border-radius:999px}
+.kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
+.kpi{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px}
+.kpi b{font-size:20px;display:block}
+.kpi span{font-size:12px;color:#D1D5DB}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
+.g4{grid-template-columns:1fr 1fr 1fr 1fr}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero h1{font-size:34px}.g2,.g3,.g4{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.card h3{font-size:18px;letter-spacing:-.01em;margin-bottom:8px}
+.card p,.card li{font-size:14px;color:#374151}
+.muted{color:var(--muted);font-size:13.5px}
+.section{margin-top:28px}
+.section h2{font-size:28px;letter-spacing:-.03em;line-height:1.05;margin-bottom:6px}
+.section h2 span{color:var(--green2)}
+.badge{display:inline-block;background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.badge.red{background:#FEF2F2;color:#991B1B;border-color:#FECACA}
+.badge.amber{background:#FFFBEB;color:#92400E;border-color:#FDE68A}
+.score-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #F3F4F6}
+.score-row:last-child{border:0}
+.score-row b{font-size:14px}
+.score-row span{font-size:12px;color:var(--muted)}
+.num{font-size:22px;font-weight:800;min-width:62px;text-align:right}
+.num small{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;padding:10px 8px;border-bottom:2px solid #111}
+td{padding:10px 8px;border-bottom:1px solid #F3F4F6;vertical-align:top}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tab{border:1px solid var(--line);background:#fff;padding:10px 16px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer}
+.tab.on{background:var(--dark);color:#fff}
+.panel{display:none}
+.panel.on{display:block}
+.reel{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff}
+.reel b{font-size:14px}
+.reel p{font-size:13px;color:#374151;margin-top:6px}
+.reel .hook{background:#0B0F0D;color:#fff;padding:10px 12px;border-radius:12px;font-size:13px;margin-top:10px}
+.reel .hook em{color:var(--green);font-style:normal}
+.check{list-style:none}
+.check li{padding:9px 0 9px 28px;position:relative;border-bottom:1px solid #F3F4F6;font-size:14px}
+.check li:before{content:"✓";position:absolute;left:0;top:9px;width:20px;height:20px;background:var(--green);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.callout{background:#0B0F0D;color:#fff;border-radius:20px;padding:24px;display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+@media(max-width:860px){.callout{grid-template-columns:1fr}}
+.callout h3{font-size:22px;line-height:1.1}
+.callout p{color:#D1D5DB;font-size:14px}
+.btn{display:inline-block;background:var(--green);color:#fff!important;font-weight:700;padding:12px 18px;border-radius:999px;font-size:14px;text-align:center}
+.btn.dark{background:#fff;color:#111!important}
+.btn.ghost{background:transparent;border:1px solid #fff;color:#fff!important}
+.flow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.flow div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;font-weight:600;text-align:center;min-width:130px}
+.flow span{font-weight:800;color:var(--green2)}
+.footer{margin-top:40px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+details{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;font-size:14px}
+details p{font-size:13.5px;color:#374151;margin-top:8px}
+.progress{height:8px;background:#E5E7EB;border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--green)}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+<div class="logo"><span class="ic">IC <b>●</b></span><div>IGNACIO AUTOMOTRIZ<small>AUDITORÍA DIGITAL • PLAN 90 DÍAS</small></div></div>
+<div class="nav"><a href="#resumen" class="active">Resumen</a><a href="#diagnostico">Diagnóstico</a><a href="#contenido">Contenido</a><a href="#plan">Plan 90 días</a><a href="#guiones">Guiones</a><a href="#kpis">KPIs</a><a class="cta" href="https://wa.me/56985954242" target="_blank">WhatsApp Taller</a></div>
+</div></div>
+
+<div class="wrap">
+<div class="hero" id="resumen">
+<div class="hero-left">
+<span class="eyebrow"><i></i> La Florida • Santiago • Taller Multimarca</span>
+<h1>Prevenir hoy cuesta menos <em>que reparar mañana.</em></h1>
+<p>Ignacio Automotriz ya tiene lo que la mayoría de los talleres no tiene: taller real, especialidad que vende sola (caja de cambios), y un dueño que da la cara. Lo que falta no es más trabajo, es un sistema que convierta esa confianza en citas agendadas todos los días.</p>
+<div class="hero-meta"><span class="pill green">Nota global: 57 / 100</span><span class="pill">@ignacioautomotriz.cl</span><span class="pill">2.5K seguidores • 110 posts</span></div>
+<p style="margin-top:18px;font-size:13px;color:#9CA3AF">Auditoría actualizada Diciembre 2026 • Basada en perfil público, contenido publicado y funnel de WhatsApp. No es una crítica al taller, es el mapa para que el taller venda como se merece.</p>
+</div>
+<div class="hero-right">
+<div><div style="font-size:12px;letter-spacing:.14em;font-weight:700;color:#D1D5DB">PUNTAJE DE CONVERSIÓN DIGITAL</div>
+<div class="score-big">57<small> / 100</small></div>
+<div class="bar"><i></i></div>
+<div style="font-size:13px;color:#E5E7EB">Está en el 57%. Con 3 correcciones de base + 20 piezas al mes, el objetivo realista es 78/100 en 90 días.</div></div>
+<div class="kpis"><div class="kpi"><b>~0.6%</b><span>Engagement promedio por reel</span></div><div class="kpi"><b>~15 likes</b><span>Promedio por publicación</span></div><div class="kpi"><b>1 clic</b><span>Para cotizar: WhatsApp en bio</span></div></div>
+</div>
+</div>
+
+<div class="grid g4 section">
+<div class="card"><span class="badge">FICHA</span><h3 style="margin-top:10px">Ignacio Cáceres<br>Servicio Automotriz</h3><p>Av. Diego Portales #52, La Florida<br>WhatsApp +56 9 8595 4242<br>wa.me/56985954242</p></div>
+<div class="card"><span class="badge">SERVICIO ESTRELLA</span><h3 style="margin-top:10px">Caja de cambios AT / MT</h3><p>El servicio de mayor ticket y menor competencia en Instagram local. Debe ser el 40% del contenido.</p></div>
+<div class="card"><span class="badge">PROMESA</span><h3 style="margin-top:10px">Calidad que se nota.<br>Confianza que se mantiene.</h3><p>Buena promesa. Falta probarla en cada reel con antes / después, precio de referencia y garantía.</p></div>
+<div class="card"><span class="badge red">URGENTE</span><h3 style="margin-top:10px">Sin sistema de agendamiento</h3><p>Todo depende de que alguien escriba al WhatsApp y que alguien responda rápido. Ahí se pierden ventas.</p></div>
+</div>
+
+<div class="section" id="diagnostico">
+<h2>Diagnóstico <span>por pilares</span></h2>
+<p class="muted">Cada pilar se evaluó con lo que un cliente nuevo ve en los primeros 15 segundos.</p>
+<div class="grid g2" style="margin-top:16px">
+<div class="card">
+<h3>1. Perfil y Bio — 48 / 100</h3>
+<p><b>Lo que está bien:</b> Dice exactamente qué hace. Caja de cambios, ajuste de motor, frenos, scanner, tren delantero. Eso es SEO humano.</p>
+<p style="margin-top:10px"><b>Lo que frena:</b></p>
+<ul style="margin-left:18px;margin-top:6px"><li>No hay prueba social en bio (años, autos reparados, garantía).</li><li>No hay ubicación con comuna en la primera línea.</li><li>Un solo link: WhatsApp. No hay link a reseñas, servicios o agendar.</li><li>Foto de perfil con logo IC se lee bien, pero no dice La Florida.</li></ul>
+<div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:12px;margin-top:12px;font-size:13px"><b>Bio propuesta:</b><br>🔧 Taller en La Florida | Caja AT/MT especialistas<br>✅ Diagnóstico transparente • Garantía escrita<br>📍 Diego Portales #52 • Cotiza en 60 seg 👇</div>
+</div>
+<div class="card">
+<h3>2. Contenido — 62 / 100</h3>
+<p>Hay constancia y producción real de taller. Los reels de servicio (frenos, scanner, caja, tren delantero) son el formato correcto. El problema es que el 80% se ve igual: taller + música + texto genérico.</p>
+<div class="score-row"><div><b>Variedad de formatos</b><br><span>Reels 85% • Carrusel 10% • Foto 5%</span></div><div class="num">55<small>/100</small></div></div>
+<div class="score-row"><div><b>Claridad de oferta</b><br><span>¿Qué cuesta? ¿Cuánto demora? ¿Qué incluye?</span></div><div class="num">42<small>/100</small></div></div>
+<div class="score-row"><div><b>Prueba / Antes-Después</b><br><span>El activo que más vende en talleres</span></div><div class="num">48<small>/100</small></div></div>
+<div class="score-row"><div><b>Educación que quita miedo</b><br><span>“No es solo cargar gas”, “No cambies piezas por si acaso”</span></div><div class="num">71<small>/100</small></div></div>
+</div>
+<div class="card">
+<h3>3. Confianza — 71 / 100</h3>
+<p>Es el pilar más fuerte. Ignacio aparece, explica, muestra el taller, atiende clientes en cámara. Eso ya lo pone por sobre talleres anónimos.</p>
+<ul style="margin-left:18px;margin-top:10px"><li>Cliente real en cámara = oro. Hay que repetirlo 2x por semana.</li><li>Falta mostrar garantía escrita, boleta / factura, y taller limpio ordenado.</li><li>Falta serie “Mito vs Realidad” para desarmar la desconfianza típica del rubro.</li></ul>
+</div>
+<div class="card">
+<h3>4. Conversión y WhatsApp — 45 / 100</h3>
+<p>El CTA es siempre “escríbenos”. Pero no hay:</p>
+<ul style="margin-left:18px;margin-top:8px"><li>Respuesta automática en 60 segundos.</li><li>Preguntas de calificación (modelo, año, síntoma, comuna).</li><li>Link de agendamiento con día / hora.</li><li>Seguimiento a los que cotizaron y no agendaron.</li></ul>
+<p style="margin-top:10px"><b>Diagnóstico directo:</b> No es que falten seguidores. Falta que cada visita al perfil termine en una conversación calificada.</p>
+</div>
+<div class="card">
+<h3>5. SEO Local / Google — 48 / 100</h3>
+<p>La gente no busca “taller cool”. Busca: <b>“taller mecánico La Florida”</b>, <b>“reparación caja automática La Florida”</b>, <b>“frenos Puente Alto”</b>.</p>
+<p style="margin-top:8px">Si Google Business no está optimizado con esos servicios + fotos semanales + reseñas con la palabra “caja” y “La Florida”, Instagram hace todo el trabajo solo. Y eso es caro.</p>
+</div>
+<div class="card">
+<h3>6. Oportunidad — La más grande</h3>
+<p><b>1 rodaje = 20 piezas.</b> Hoy cada reel es un esfuerzo aislado. Con un sistema de reciclaje, un día de grabación en taller produce: 10 reels + 6 carruseles + 4 fotos + historias + Google + WhatsApp.</p>
+<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>Eficiencia actual</span><span><b>35%</b></span></div><div class="progress"><i style="width:35%"></i></div>
+<div style="display:flex;justify-content:space-between;font-size:13px;margin-top:10px"><span>Eficiencia con sistema</span><span><b>92%</b></span></div><div class="progress"><i style="width:92%"></i></div></div>
+</div>
+</div>
+</div>
+
+<div class="section" id="contenido">
+<h2>Qué está funcionando <span>y qué hay que cambiar ya</span></h2>
+<div class="grid g3" style="margin-top:16px">
+<div class="card"><span class="badge">MANTENER</span><h3 style="margin-top:10px">Reels de servicio real</h3><p>Mostrar frenos, scanner, caja desarmada, alineación. Eso es lo que un cliente necesita para creer. Mantener, pero con estructura: problema → diagnóstico → solución → precio referencia → CTA.</p></div>
+<div class="card"><span class="badge amber">MEJORAR</span><h3 style="margin-top:10px">Promos sin contexto</h3><p>Cyber Day y Halloween con 15% en mano de obra son buenas ideas, pero sin un “¿para quién es?” y sin fecha de cierre clara, se ven como descuento desesperado. Cambiar a: “15% solo para los primeros 12 que agenden esta semana”.</p></div>
+<div class="card"><span class="badge red">CORREGIR</span><h3 style="margin-top:10px">Contenido sin CTA medible</h3><p>“Cotiza con nosotros” no se puede medir. Cambiar a: “Escribe CAJA y te mando checklist + valor referencial en 60 segundos”. Una palabra = un servicio = una medición.</p></div>
+</div>
+
+<div class="card section">
+<h3>La fórmula de cada reel a partir de ahora (15 a 35 segundos)</h3>
+<div class="flow"><div><span>0-2s</span><br>HOOK<br>“¿Tu caja patea al pasar cambio?”</div><div>→</div><div><span>3-12s</span><br>DIAGNÓSTICO<br>Muestra la falla real</div><div>→</div><div><span>13-25s</span><br>SOLUCIÓN<br>Qué hicimos + garantía</div><div>→</div><div><span>25-35s</span><br>CTA<br>“Escribe CAJA”</div></div>
+<p class="muted">Si el reel no tiene hook de dolor en 2 segundos, el algoritmo lo entierra aunque el trabajo sea perfecto. El hook no es clickbait, es el síntoma que el cliente ya está googleando.</p>
+</div>
+</div>
+
+<div class="section" id="plan">
+<h2>Plan 90 días <span>— 20 piezas al mes</span></h2>
+<p class="muted">Distribución: 10 Reels • 6 Carruseles • 4 Estáticos / Testimonios • Historias diarias • 1 rodaje mensual.</p>
+<div class="tabs"><button class="tab on" onclick="showTab(0,this)">MES 1 — CORREGIR BASE</button><button class="tab" onclick="showTab(1,this)">MES 2 — CONTENIDO QUE VENDE</button><button class="tab" onclick="showTab(2,this)">MES 3 — ADS + ESCALA</button></div>
+
+<div class="panel on card">
+<h3>Mes 1: Que el perfil venda solo (Semana 1-4)</h3>
+<ul class="check"><li><b>Bio nueva + destacados:</b> Servicios / Caja AT-MT / Antes-Después / Opiniones / Precios Ref. / Cómo agendar. Sin destacados, el perfil es un feed sin tienda.</li>
+<li><b>WhatsApp IA 60 seg:</b> Respuesta automática + 4 preguntas: Modelo / Año / Síntoma / Comuna. Si no responde en 60 seg, se enfría.</li><li><b>Google Business:</b> 30 fotos nuevas, servicios con keywords La Florida / Puente Alto, pedir 20 reseñas con palabra “caja”.</li><li><b>Contenido Mes 1:</b> 10 reels (4 caja, 2 frenos, 2 scanner, 2 mitos) + 6 carruseles educativos + 4 testimonios.</li><li><b>Oferta de entrada:</b> Diagnóstico con scanner + revisión 21 puntos a precio ancla. No regalar diagnóstico, cobrarlo y descontarlo si repara.</li></ul>
+</div>
+<div class="panel card">
+<h3>Mes 2: Contenido que educa y agenda</h3>
+<ul class="check"><li><b>Serie fija:</b> Lunes Mito vs Realidad • Miércoles Caja de la semana • Viernes Cliente real • Domingo Precio Referencial.</li><li><b>Reciclaje:</b> Cada reel largo → 1 reel corto + 1 carrusel + 3 historias + 1 post Google. 1 rodaje = 20 piezas.</li><li><b>Prueba social semanal:</b> Foto del auto entregado + frase del cliente + qué se hizo. Sin esto, el taller es invisible.</li><li><b>Alianzas locales:</b> 2 automotoras / compraventa La Florida + 1 flota / empresa con convenio mantención.</li></ul>
+</div>
+<div class="panel card">
+<h3>Mes 3: Meta Ads + Escala</h3>
+<ul class="check"><li><b>Campaña 1 — Caja AT/MT:</b> Video de caja + landing WhatsApp. Público La Florida + Puente Alto + La Pintana, 25-55 años. Presupuesto sugerido $350.000 - $500.000 / mes.</li><li><b>Campaña 2 — Retargeting:</b> Los que vieron 50% del video o visitaron perfil. Oferta: Scanner + revisión 21 puntos.</li><li><b>Campaña 3 — Google:</b> “Reparación caja automática La Florida” — captura la búsqueda caliente que Instagram no captura.</li><li><b>Meta:</b> 120 conversaciones calificadas / mes, 35% agendadas, 60% de agendadas convertidas en reparación.</li></ul>
+</div>
+
+<div class="card section">
+<h3>Calendario tipo — 20 piezas / mes</h3>
+<table><tr><th>Semana</th><th>Reels (10)</th><th>Carruseles (6)</th><th>Estáticos (4)</th></tr>
+<tr><td><b>Sem 1</b></td><td>Caja patea / Frenos chillan / Scanner</td><td>5 señales caja mala</td><td>Testimonio 1</td></tr>
+<tr><td><b>Sem 2</b></td><td>Ajuste motor / Tren delantero / Mito aceite</td><td>Qué incluye mantención</td><td>Auto entregado</td></tr>
+<tr><td><b>Sem 3</b></td><td>Caja AT vs MT / Aire no enfría</td><td>Precios referenciales</td><td>Testimonio 2</td></tr>
+<tr><td><b>Sem 4</b></td><td>Cliente real / Antes-Después</td><td>Checklist viaje / Marzo</td><td>Promo cierre mes</td></tr></table>
+<p class="muted" style="margin-top:10px">Regla: 50% educación que quita miedo, 30% prueba y servicio, 20% oferta. Si todo es oferta, nadie sigue. Si todo es educación, nadie compra.</p>
+</div>
+</div>
+
+<div class="section" id="guiones">
+<h2>10 Guiones <span>listos para grabar en 1 jornada</span></h2>
+<p class="muted">Cada guión está pensado para teleprompter. Graba en vertical, luz de taller, manos con grasa real. No limpies el taller para grabar, el taller real vende.</p>
+<div class="grid g2" style="margin-top:16px">
+<div class="reel"><b>1. CAJA PATEA</b><div class="hook">“¿Tu auto patea cuando pasa de 2da a 3ra? No es normal.”</div><p>Muestra caja desarmada. “Esto es desgaste de solenoides. Lo reparamos, no cambiamos la caja completa. Ahorras hasta 40%. Escribe CAJA y te mando valor referencial.”</p></div>
+<div class="reel"><b>2. FRENOS CHILLAN</b><div class="hook">“Si tu freno suena así, no lo ignores.”</div><p>Muestra pastilla gastada vs nueva. “Pastillas + rectificado + revisión en el día. Escribe FRENOS.”</p></div>
+<div class="reel"><b>3. SCANNER NO MIENTE</b><div class="hook">“Te dijeron que era el sensor y era otra cosa?”</div><p>Scanner conectado. “Diagnóstico con informe escrito, no a la adivinanza. Escribe SCANNER.”</p></div>
+<div class="reel"><b>4. MITO DEL ACEITE</b><div class="hook">“Cambiar aceite cada 5.000 km es mito si usas este.”</div><p>Explica según manual + uso real. “Te digo cuál usa tu modelo. Escribe ACEITE.”</p></div>
+<div class="reel"><b>5. CLIENTE REAL — LA FLORIDA</b><div class="hook">“Ella llegó con miedo a que le cobraran de más.”</div><p>Cliente cuenta en 10 seg qué tenía y cuánto pagó. La mejor publicidad es un cliente hablando.</p></div>
+<div class="reel"><b>6. ANTES / DESPUÉS MOTOR</b><div class="hook">“Este motor llegó sin fuerza. Mira cómo se va.”</div><p>Antes sucio / después ajustado. Muestra prueba de ruta. “Escribe MOTOR.”</p></div>
+<div class="reel"><b>7. AIRE NO ENFRÍA</b><div class="hook">“No es solo cargar gas. Si hay fuga, vas a pagar dos veces.”</div><p>Revisión fugas + compresor + presión. “Escribe AIRE.”</p></div>
+<div class="reel"><b>8. TREN DELANTERO</b><div class="hook">“¿Tu auto tira para un lado o vibra a 80?”</div><p>Alineación + bandejas + terminales. Muestra pantalla de alineación. “Escribe TREN.”</p></div>
+<div class="reel"><b>9. 3 ERRORES QUE TE CUESTAN CARO</b><div class="hook">“3 errores que te van a costar $500.000 si los ignoras.”</div><p>Lista rápida: ignorar luz check, postergar caja, usar repuesto barato. CTA a diagnóstico.</p></div>
+<div class="reel"><b>10. TOUR TALLER 30 SEG</b><div class="hook">“Así se ve un taller donde sí te dicen la verdad.”</div><p>Tour: elevadores, scanner, zona caja, entrega. “Estamos en Diego Portales #52, La Florida. Guarda este reel.”</p></div>
+</div>
+</div>
+
+<div class="section">
+<div class="callout">
+<div><h3>Flujo WhatsApp con IA — 60 segundos para no perder la venta</h3><p style="margin-top:10px">Cada palabra clave dispara una respuesta distinta. No es un bot frío, es un filtro que deja al taller solo conversaciones listas para agendar.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn" href="https://wa.me/56985954242?text=Hola%2C%20quiero%20cotizar%20CAJA" target="_blank">Probar: Escribe CAJA</a><a class="btn ghost" href="https://wa.me/56985954242" target="_blank">Abrir WhatsApp</a></div></div>
+<div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:16px">
+<p style="font-size:13px;color:#fff"><b style="color:#A3E635">AUTO:</b> Hola, soy Ignacio Automotriz. Para darte valor referencial en 60 seg, dime:<br>1. Modelo y año<br>2. ¿Automático o mecánico?<br>3. ¿Qué síntoma tiene?<br>4. ¿Eres de La Florida / Puente Alto?</p>
+<p style="font-size:13px;color:#D1D5DB;margin-top:10px">Si responde → se agenda. Si no responde en 2 hrs → seguimiento automático con foto del taller + “¿Quieres que te reservemos hora mañana?”</p>
+</div>
+</div>
+</div>
+
+<div class="section" id="kpis">
+<h2>KPIs <span>que sí importan</span></h2>
+<div class="grid g3" style="margin-top:16px">
+<div class="card"><h3>Conversaciones</h3><p style="font-size:32px;font-weight:800">120 / mes</p><p class="muted">Meta 90 días. Hoy estimado: 25-35 / mes. El salto no viene de más seguidores, viene de CTA con palabra clave + retargeting.</p></div>
+<div class="card"><h3>Agendamiento</h3><p style="font-size:32px;font-weight:800">35%</p><p class="muted">De conversaciones calificadas a hora agendada. Con respuesta en 60 seg, la tasa sube de inmediato.</p></div>
+<div class="card"><h3>Ticket Caja</h3><p style="font-size:32px;font-weight:800">Ticket alto</p><p class="muted">1 caja reparada = 15 mantenciones en ingreso. Por eso el 40% del contenido debe ser caja.</p></div>
+</div>
+<div class="card section">
+<h3>Checklist próximos 7 días — haz esto antes de grabar más</h3>
+<ul class="check"><li>Cambiar bio con comuna + garantía + CTA con palabra CAJA.</li><li>Crear 5 destacados con portadas verdes y negras.</li><li>Activar respuesta automática WhatsApp con 4 preguntas.</li><li>Subir 20 fotos a Google Business + pedir 10 reseñas esta semana.</li><li>Grabar los 10 guiones en 1 jornada (2 horas, taller real).</li><li>Publicar 3 reels con CTA “Escribe CAJA” y medir cuántos escriben.</li></ul>
+</div>
+</div>
+
+<div class="footer"><div><b>Ignacio Automotriz</b> — Auditoría Digital • Plan 90 Días<br>Av. Diego Portales #52, La Florida • +56 9 8595 4242 • @ignacioautomotriz.cl</div><div style="text-align:right">Preparado para implementación inmediata.<br>Versión ZIP • index.html + README + Vercel<br><span style="font-size:11px">Datos basados en perfil público Diciembre 2026</span></div></div>
+
+</div>
+<script>
+function showTab(i,btn){document.querySelectorAll('.panel').forEach((p,idx)=>p.classList.toggle('on',idx===i));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));btn.classList.add('on')}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1){e.preventDefault();document.querySelector(id)?.scrollIntoView({behavior:'smooth'})}}))
+</script>
+</body>
+</html>
